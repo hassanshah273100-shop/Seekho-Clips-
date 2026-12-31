@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سیکھو Clips</title>
+<style>
+:root{--bg:#fffdf5;--fg:#17352b;--card:#fff;--line:#d5e5dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c17;--fg:#e8f5ee;--card:#172a22;--line:#2c473b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.9 system-ui,sans-serif}
+header{background:#0f7a55;color:#fff;text-align:center;font-size:26px;font-weight:800;padding:12px}
+main{max-width:480px;margin:auto;padding:14px}
+button{display:block;width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.big{text-align:center;font-size:72px}
+p{white-space:pre-line;text-align:center}
+</style>
+</head>
+<body>
+<header>📚 سیکھو Clips</header>
+<main id="m"></main>
+<script>
+const m=document.getElementById('m');
+const L=[
+['❤️','ماں باپ کی شاعری','ماں کی دعا ہے ٹھنڈی چھاؤں،\nباپ کا سایہ گھر کی شان۔\nجس نے ان کا دل رکھا،\nاس کا روشن ہوا جہان۔\n\nماں نے جاگ کے رات گزاری،\nباپ نے دھوپ میں دن کاٹا۔\nان کے آگے دھیما بولو،\nانہوں نے ہر دکھ بانٹا۔','ماں باپ سے کیسے بولیں؟',['چلا کر','ادب اور نرمی سے','جواب نہ دیں'],1],
+['🔤','کلاس 1 سے 5','ا سے انار، ب سے بکری\nA for Apple, B for Ball\n2 + 3 = 5\n\nکتاب روز تھوڑی پڑھیں،\nلفظ انگلی رکھ کر پڑھیں۔','4 + 5 کتنے ہوتے ہیں؟',['8','9','10'],1],
+['📘','کلاس 6 سے میٹرک','پڑھنے کا طریقہ:\n25 منٹ پڑھیں، 5 منٹ آرام۔\nسبق اپنے الفاظ میں لکھیں۔\nپرانا سبق دوبارہ دہرائیں۔\nسمجھ نہ آئے تو استاد سے پوچھیں۔','سبق یاد رکھنے میں کیا مدد کرتا ہے؟',['دہرانا','صرف دیکھنا','چھوڑ دینا'],0],
+['🏫','اسکول کے آداب','وقت پر اسکول جائیں۔\nاستاد کو سلام کریں۔\nاپنی باری کا انتظار کریں۔\nکسی کا مذاق نہ اڑائیں۔','کلاس میں بولنا ہو تو؟',['شور کریں','ہاتھ اٹھائیں','بیچ میں بولیں'],1],
+['🧼','صاف ستھرا رہنا','روز دانت دو بار صاف کریں۔\nکھانے سے پہلے ہاتھ دھوئیں۔\nصاف کپڑے پہنیں۔\nکچرا ڈبے میں ڈالیں۔','کچرا کہاں ڈالیں؟',['گلی میں','ڈبے میں','کلاس میں'],1],
+['🏠','گھر کا کام','چھوٹے: کھلونے اور جوتے جگہ پر رکھیں۔\nدرمیانے: بستر ٹھیک کریں، دسترخوان لگائیں۔\nبڑے: صفائی اور سودا لانے میں مدد کریں،\nچھوٹے بہن بھائی کو پڑھائیں۔','چھوٹا بچہ کیا کر سکتا ہے؟',['کھلونے سمیٹنا','چولہا جلانا','اکیلے بازار جانا'],0]];
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const btn=(x,f)=>{const b=el('button',x);b.onclick=f;return b};
+function home(){m.replaceChildren(el('p','آج کیا سیکھیں گے؟'),...L.map(l=>btn(l[0]+' '+l[1],()=>lesson(l))))}
+function lesson(l){m.replaceChildren(el('div',l[0],'big'),el('p',l[2]),btn('سوال Quiz',()=>quiz(l)),btn('واپس Back',home))}
+function quiz(l){const out=el('p','');m.replaceChildren(el('p',l[3]),...l[4].map((a,i)=>btn(a,()=>{out.textContent=i===l[5]?'🌟 شاباش! درست جواب':'دوبارہ کوشش کریں'})),out,btn('واپس Back',home))}
+home();
+</script>
+</body>
+</html>
